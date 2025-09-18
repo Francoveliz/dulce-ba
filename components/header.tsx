@@ -17,7 +17,7 @@ export function Header() {
           <div className="w-8 h-8 bg-primary rounded-full flex items-center justify-center">
             <span className="text-primary-foreground font-bold text-lg">🍦</span>
           </div>
-          <span className="font-bold text-xl text-foreground">Dulce BA</span>
+          <span className="font-bold text-xl text-foreground">La Tana</span>
         </Link>
 
         {/* Desktop Navigation */}
