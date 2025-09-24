@@ -16,7 +16,7 @@ export function HeroSection() {
           sizes="100vw"
           quality={85}
         />
-        <div className="absolute inset-0 bg-black/40" />
+        <div className="absolute inset-0 bg-black/70" />
       </div>
 
       {/* Content */}

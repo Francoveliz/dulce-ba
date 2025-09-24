@@ -82,7 +82,7 @@ export function Footer() {
 
         <div className="border-t mt-8 pt-8 text-center">
           <p className="text-muted-foreground text-sm">
-            © 2024 Heladería Dulce Buenos Aires. Todos los derechos reservados.
+            © 2025 Nuvexa. Todos los derechos reservados.
           </p>
         </div>
       </div>

@@ -15,7 +15,7 @@ export default function CheckoutPage() {
   const { cart } = useCart()
   const router = useRouter()
   const [isLoading, setIsLoading] = useState(false)
-
+  console.log({ cart })
   // Redirect if cart is empty
   useEffect(() => {
     if (cart.items.length === 0) {
@@ -39,30 +39,31 @@ export default function CheckoutPage() {
     setIsLoading(true)
 
     try {
+      router.push("/checkout/success")
       // Create Mercado Pago preference
-      const response = await fetch("/api/create-preference", {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-        },
-        body: JSON.stringify({
-          orderSummary: finalOrderSummary,
-          customerInfo,
-        }),
-      })
+      // const response = await fetch("/api/create-preference", {
+      //   method: "POST",
+      //   headers: {
+      //     "Content-Type": "application/json",
+      //   },
+      //   body: JSON.stringify({
+      //     orderSummary: finalOrderSummary,
+      //     customerInfo,
+      //   }),
+      // })
 
-      if (!response.ok) {
-        throw new Error("Error al crear la preferencia de pago")
-      }
+      // if (!response.ok) {
+      //   throw new Error("Error al crear la preferencia de pago")
+      // }
 
-      const preference = await response.json()
+      // const preference = await response.json()
 
-      // Redirect to Mercado Pago
-      // In production, use preference.init_point
-      // In development/testing, use preference.sandbox_init_point
-      const paymentUrl = process.env.NODE_ENV === "production" ? preference.init_point : preference.sandbox_init_point
+      // // Redirect to Mercado Pago
+      // // In production, use preference.init_point
+      // // In development/testing, use preference.sandbox_init_point
+      // const paymentUrl = process.env.NODE_ENV === "production" ? preference.init_point : preference.sandbox_init_point
 
-      window.location.href = paymentUrl
+      // window.location.href = paymentUrl
     } catch (error) {
       console.error("Error during checkout:", error)
       throw error
@@ -109,9 +110,15 @@ export default function CheckoutPage() {
           </div>
 
           <CheckoutForm orderSummary={orderSummary} onSubmit={handleCheckoutSubmit} />
+          <Button variant="outline" className="mt-4 w-full" onClick={() => router.push("/checkout/failure")}>
+            Simular Error en el Pago
+          </Button>
+          <Button variant="outline" className="mt-4 w-full" onClick={() => router.push("/checkout/pending")}>
+            Simular Pago Pendiente
+          </Button>
         </div>
-      </main>
+      </main >
       <Footer />
-    </div>
+    </div >
   )
 }

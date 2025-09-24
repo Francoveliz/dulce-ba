@@ -25,7 +25,7 @@ export function CartDrawer() {
           <span className="sr-only">Carrito de compras</span>
         </Button>
       </SheetTrigger>
-      <SheetContent className="w-full sm:max-w-lg">
+      <SheetContent className="w-full sm:max-w-lg px-4">
         <SheetHeader>
           <SheetTitle className="flex items-center justify-between">
             <span>Carrito de Compras</span>

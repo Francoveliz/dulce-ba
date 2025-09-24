@@ -17,7 +17,7 @@ export function Header() {
           <div className="w-8 h-8 bg-primary rounded-full flex items-center justify-center">
             <span className="text-primary-foreground font-bold text-lg">🍦</span>
           </div>
-          <span className="font-bold text-xl text-foreground">La Tana</span>
+          <span className="font-bold text-xl text-foreground">Dulce BA</span>
         </Link>
 
         {/* Desktop Navigation */}
@@ -38,9 +38,6 @@ export function Header() {
 
         {/* Actions */}
         <div className="flex items-center space-x-2">
-          <Button variant="ghost" size="icon" className="hidden md:flex">
-            <Search className="h-5 w-5" />
-          </Button>
           <CartDrawer />
           <Button variant="ghost" size="icon" className="md:hidden" onClick={() => setIsMenuOpen(!isMenuOpen)}>
             <Menu className="h-5 w-5" />
